@@ -51,4 +51,4 @@ h1{margin:0;font-size:clamp(33px,9.400vw,46px);line-height:1.2;font-weight:700;l
 @media (prefers-reduced-motion:no-preference){.in{animation:in .4s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateY(16px);opacity:0}}.dots i{animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes d{30%{transform:translateY(-6px)}60%{transform:none}}
 #tel{animation:f 7s ease-in-out infinite}@keyframes f{50%{translate:0 -9px;rotate:-1.200deg}}.on #tel{animation:none}}
 @media (max-height:480px){#tel{opacity:.16}h1{font-size:28px}#keys{flex-wrap:nowrap;overflow-x:auto}#keys button{flex:none}#say p{font-size:calc(24px*var(--f,1))}}
-@media (min-width:700px){#tel{-webkit-mask-image:linear-gradient(90deg,#000 78%,#0000 98%);mask-image:linear-gradient(90deg,#000 78%,#0000 98%)}}
+@media (min-width:700px){#tel{filter:none;-webkit-mask-image:linear-gradient(90deg,#000 78%,#0000 98%);mask-image:linear-gradient(90deg,#000 78%,#0000 98%)}}
