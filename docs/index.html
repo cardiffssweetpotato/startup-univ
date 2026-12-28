@@ -41,4 +41,5 @@ const S={now:'써보기',drop:'구경하기',grow:'써보기'},H=location.hash.s
 if(old)location.replace(old.url);
 const row=x=>{const g=x.url?'a':'div';return `<${g} class="it ${x.state}"${x.url?` href="${x.url}"`:''}><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.url?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
 document.getElementById('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
-}</script></body></html>
+}</script>
+<script data-goatcounter="https://startupuniv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

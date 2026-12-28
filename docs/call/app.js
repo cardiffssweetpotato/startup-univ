@@ -3,6 +3,8 @@ const S=Script,$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.cre
 const N=()=>({t:[],a:null,k:'name',name:undefined,hold:null,pre:'',tone:1,done:0});
 let s=N(),run=0; // t 오간 말, a 알아들은 것, k 방금 물어본 칸, pre 아직 못 알아들은 말, tone 말투
 const pause=ms=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms;
+// 단계별로 한 번씩만 센다. 적은 내용은 보내지 않는다
+const seen={},hit=(k,title,n=0)=>{if(seen[k]&&!n)return;seen[k]=1;const g=window.goatcounter;if(g?.count)g.count({path:'day1-'+k,title,event:true});else if(n<20)setTimeout(()=>hit(k,title,n+1),500)};
 const topic=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28?'은':'는'};
 
 const NEW={book:'예약하는 전화네요.',change:'날짜를 바꾸는 전화네요.',cancel:'취소하는 전화네요.',late:'늦는다고 말하는 전화네요.',ask:'물어보는 전화네요.',apply:'알바 지원하는 전화네요. 응원할게요.',quit:'그만둔다고 말하는 전화네요. 어려운 말이니까 같이 준비해요.',absent:'못 간다고 말하는 전화네요.',shift:'근무를 바꾸는 전화네요.',pay:'받을 돈이 있는 전화네요. 당당하게 말해도 돼요.',refund:'돈을 돌려받는 전화네요.',delivery:'택배 때문이네요.',wrong:'배달이 잘못 왔네요.',lost:'두고 온 물건을 찾는 전화네요.',doc:'서류를 부탁하는 전화네요.',repair:'고쳐달라고 말하는 전화네요.',unsub:'해지하는 전화네요.',custom:'무슨 말인지 알겠어요.'};
@@ -40,8 +42,8 @@ const card=()=>{const b=S.build(s.a),A=el('article','','sc'),o=el('div','','op')
  o.append(el('h2',[b.who,b.title].filter(Boolean).join(', ')),t,q);const say=()=>{q.replaceChildren(...b.opens[s.tone].map(x=>el('p',x)));[...t.children].forEach((c,n)=>c.setAttribute('aria-pressed',n===s.tone))};
  ['짧게','보통','정중하게'].forEach((n,k)=>{const c=el('button',n);c.onclick=()=>{s.tone=k;save();say()};t.append(c)});say();
  for(const [h,L] of [...b.sits,['전화를 끊을 때',b.ends]]){const x=el('section');x.append(el('h3',h),...L.map(l=>el('p',l)));i.append(x)}
- const c1=el('button','통화할 때 크게 보기'),c2=el('button','복사');c1.onclick=()=>{save();history.pushState({s,call:1},'');call()};
- c2.onclick=async()=>{const v=[...b.opens[s.tone],'',...[...b.sits,['전화를 끊을 때',b.ends]].flatMap(([h,L])=>[`[${h}]`,...L,''])].join('\n');let ok=true;try{await navigator.clipboard.writeText(v)}catch{const a=el('textarea',v);document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}c2.textContent=ok?'복사했어요':'안 돼요';setTimeout(()=>c2.textContent='복사',1500)};
+ const c1=el('button','통화할 때 크게 보기'),c2=el('button','복사');c1.onclick=()=>{hit('3-use','Day 1 대본 사용');save();history.pushState({s,call:1},'');call()};
+ c2.onclick=async()=>{hit('3-use','Day 1 대본 사용');const v=[...b.opens[s.tone],'',...[...b.sits,['전화를 끊을 때',b.ends]].flatMap(([h,L])=>[`[${h}]`,...L,''])].join('\n');let ok=true;try{await navigator.clipboard.writeText(v)}catch{const a=el('textarea',v);document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}c2.textContent=ok?'복사했어요':'안 돼요';setTimeout(()=>c2.textContent='복사',1500)};
  g.append(c1,c2);A.append(o,i,g);return A};
 const node=(m,last)=>{if(m.me)return[el('p',m.me,'me')];const p=el('p',m.it,'it'+(m.big?' big':''));if(m.ex&&last)p.append(el('small',m.ex));return m.card&&last?[p,card(),Object.assign(el('p','고치고 싶은 게 있으면 말해주세요.','it'),{id:'tail'})]:[p]};
 const lastIt=()=>s.t.length-1;
@@ -49,8 +51,8 @@ const draw=()=>{document.body.classList.toggle('on',!!s.t.length);const T=$('tal
 const aim=()=>{const L=$('log'),T=$('talk'),c=T.querySelector('.sc'),q=[...T.querySelectorAll('.it')].filter(e=>e.id!=='tail').pop();L.scrollTop=c&&q?q.offsetTop-8:L.scrollHeight};
 const hint=()=>{$('in').placeholder=s.done?'고칠 점 말하기':s.t.length?'편하게 답하기':'이름이 뭐예요?'};
 const save=()=>history.replaceState({s},'');
-const send=x=>{x=x.trim();if(!x)return;const r=++run;save();s={...s,t:[...s.t,{me:x}]};$('in').value='';size();draw();$('talk').lastChild.classList.add('in');const d=el('div','','dots');const near=s.a&&S.left(s.a).length<2&&!s.done;d.append(el('i'),el('i'),el('i'));if(near)d.append(el('span','대본 쓰는 중'));$('talk').append(d);$('log').scrollTop=1e6;
- setTimeout(()=>{if(r!==run)return;const m=reply(x);if(m.reset){s=N();history.pushState({s},'');return draw()}s={...s,t:[...s.t,m]};history.pushState({s},'');draw();for(const e of [...$('talk').children].slice(m.card?-3:-1))e.classList.add('in')},pause(near?1500:650))};
+const send=x=>{x=x.trim();if(!x)return;const r=++run;hit('1-start','Day 1 시작');save();s={...s,t:[...s.t,{me:x}]};$('in').value='';size();draw();$('talk').lastChild.classList.add('in');const d=el('div','','dots');const near=s.a&&S.left(s.a).length<2&&!s.done;d.append(el('i'),el('i'),el('i'));if(near)d.append(el('span','대본 쓰는 중'));$('talk').append(d);$('log').scrollTop=1e6;
+ setTimeout(()=>{if(r!==run)return;const m=reply(x);if(m.reset){s=N();history.pushState({s},'');return draw()}if(m.card)hit('2-done','Day 1 대본 완성');s={...s,t:[...s.t,m]};history.pushState({s},'');draw();for(const e of [...$('talk').children].slice(m.card?-3:-1))e.classList.add('in')},pause(near?1500:650))};
 const size=()=>{const i=$('in');i.style.height='auto';i.style.height=Math.min(i.scrollHeight,132)+'px'};
 $('in').oninput=size;$('in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($('in').value)}};
 $('form').onsubmit=e=>{e.preventDefault();send($('in').value)};
