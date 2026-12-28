@@ -5,7 +5,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:non
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 section{position:relative;overflow:hidden;overflow:clip}.w{position:relative;padding:0 var(--g)}
 h1,h2{margin:0;font-family:Hahmlet,serif;font-weight:700;letter-spacing:-.07em}
-h2{font-size:clamp(40px,11.500vw,66px);line-height:1.2}h3{margin:0 0 4px;font-size:23px;line-height:1.35;letter-spacing:-.04em}p{margin:0}
+h2{font-size:clamp(35px,10.200vw,62px);line-height:1.2}h3{margin:0 0 4px;font-size:23px;line-height:1.35;letter-spacing:-.04em}p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:30px;background:radial-gradient(120% 160% at 20% 0%,#e5452f,#c4200e 55%,#a5180a);color:#fff;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 14px 30px #a01a0a40}
 
 #top{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(30px + env(safe-area-inset-bottom));background:linear-gradient(170deg,#f6f4f2 0%,#ece9e5 50%,#dcd8d3 100%)}
@@ -25,7 +25,7 @@ h1{margin-left:-.03em;font-size:clamp(74px,22.400vw,132px);line-height:1.1;white
 #how li:nth-child(odd) img{rotate:-1.500deg}#how li:nth-child(even) img{rotate:1.500deg}
 
 #script{padding:96px 0 100px}
-#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 18px}#tabs button{min-height:48px;padding:0 15px;border-radius:24px;border:1.500px solid var(--ink);font-size:16.500px;font-weight:600}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
+#tabs{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:28px 0 20px}#tabs button{min-height:50px;padding:11px 19px;border-radius:25px 25px 7px 25px;background:#dfd9d4;color:var(--ink);font-size:18px;line-height:1.4;font-weight:600;text-align:right;transition:background .2s}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
 #card{margin:0 -8px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 60px #4a3a302e}
 .op{padding:26px 24px 30px;color:#fff;background:radial-gradient(120% 90% at 12% 0%,#dd3a24 0%,#c4200e 46%,#9e1508 100%)}.op p{margin:0 0 10px;font-size:clamp(25px,7vw,31px);line-height:1.36;font-weight:700;letter-spacing:-.045em}.op p:last-child{margin:0}
 .si{padding:22px 24px 12px}.si h3{font-size:16px;font-weight:600;color:var(--dim);letter-spacing:-.02em}

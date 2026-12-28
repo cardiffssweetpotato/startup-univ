@@ -1,45 +1,56 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>창업하는 대학생</title>
-<meta name="description" content="하루에 하나씩, 불편을 풀 아이템을 검증합니다">
+<meta name="description" content="하루에 하나씩, 불편을 풀 아이템을 만들어 물어봅니다.">
 <meta property="og:title" content="창업하는 대학생">
-<meta property="og:description" content="하루에 하나씩, 불편을 풀 아이템을 검증합니다. 필요한 게 있으면 눌러주세요.">
-<link rel="canonical" href="https://cardiffssweetpotato.github.io/startup-univ/"><link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Pen+Script&display=swap">
+<meta property="og:description" content="하루에 하나씩, 불편을 풀 아이템을 만들어 물어봅니다.">
+<meta name="theme-color" content="#120e0c"><link rel="canonical" href="https://cardiffssweetpotato.github.io/startup-univ/"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Nanum+Pen+Script&display=swap">
 <style>
-:root{color-scheme:light;--ink:#111;--blue:#1b3fd6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "IBM Plex Sans KR",sans-serif;overflow-x:clip}
-button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-main{max-width:760px;margin:auto;padding:36px 20px 72px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.it *{word-break:keep-all}</style></head><body>
-<style>
-h1{margin:0 0 20px}h1 img{display:block;width:min(82%,440px);height:auto;margin-left:-8px}
-.in{word-break:keep-all;margin:0 0 40px;max-width:30em}
-.it{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:18px 0;min-height:64px}
-a.it{text-decoration:none}
-#l>:last-child{border-bottom:2px solid var(--ink)}
-.d{font:400 27px/1 "Nanum Pen Script",cursive;white-space:nowrap}
-.n{font:400 clamp(23px,6.4vw,32px)/1.2 "Do Hyeon",sans-serif}
-.n span{background:linear-gradient(177deg,#0000 46%,var(--ink) 47% 55%,#0000 56%) no-repeat}
-.now .n span,.grow .n span{background:none}
-.a{grid-column:2/-1;margin:0;color:#444}
-.s{font:400 18px/1 "Do Hyeon",sans-serif;padding:8px 11px;border:2px solid var(--ink)}
-a.it .s{background:var(--ink);color:#fff}
-a.it:hover .n{color:var(--blue)}
-h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
-.it *{word-break:keep-all}</style>
-<main id="home">
+:root{color-scheme:dark;--g:max(20px,calc(50vw - 330px))}
+*{box-sizing:border-box;min-width:0}html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:#120e0c;color:#fff;font:500 18px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid #ff5a41;outline-offset:4px}
+main{padding:calc(30px + env(safe-area-inset-top)) var(--g) calc(70px + env(safe-area-inset-bottom))}
+header{position:relative;padding:14px 0 38px}
+h1{margin:0}h1 img{display:block;width:min(88%,430px);height:auto;margin-left:-8px;filter:invert(1)}
+header p{margin:20px 0 0;font-size:19px;line-height:1.55;color:#e9e2dd}
+/* 버린 아이템을 손글씨로 뒤에 깔아둔다 */
+#old{position:absolute;z-index:-1;inset:0 calc(var(--g)*-1);overflow:hidden;margin:0;padding:0;list-style:none;font:400 clamp(20px,6.200vw,36px)/1 "Nanum Pen Script",cursive;color:#4b423d;white-space:nowrap;pointer-events:none}
+#old li{position:absolute}#old li:after{content:"";position:absolute;left:-7px;right:-9px;top:46%;height:4px;border-radius:9px;background:#8f1d0d;rotate:-3deg;transform-origin:0 50%}
+.it{position:relative;display:block;overflow:hidden;border-radius:34px;text-decoration:none;color:#1c1816}
+.it+.it{margin-top:18px}
+.now,.grow{background:linear-gradient(165deg,#f8f6f4 0%,#e9e5e1 52%,#d5cfc9 100%)}
+.it .art{display:block;width:86%;height:auto;margin:-5% -7% 0 auto;filter:drop-shadow(0 30px 28px #5a100a3b)}
+.it .t{position:relative;padding:6px 24px 26px}
+.it .d{display:block;width:118px;height:auto;margin:0 0 6px -3px;filter:invert(1)}
+.it h2{margin:0;font:700 clamp(38px,10.800vw,60px)/1.14 Hahmlet,serif;letter-spacing:-.07em}
+.it p{margin:8px 0 18px;font-size:17px;line-height:1.5;color:#554d47}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:#1c1816;color:#fff;font-weight:700}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 26px;color:#fff;background:linear-gradient(150deg,#e2432c,#a81404)}
+.next .d{width:min(36%,210px);margin:0;filter:none}.next span{white-space:nowrap;font:700 clamp(19px,5.600vw,25px)/1.3 Hahmlet,serif;letter-spacing:-.06em;text-align:right}
+.drop{background:#241d1a;color:#a59c96;padding:26px}.drop h2{font-size:28px;text-decoration:line-through;text-decoration-color:#c4200e}.drop p{margin:6px 0 0;color:#8b817b}
+footer{margin-top:64px}footer h2{margin:0;font:700 clamp(36px,10.200vw,56px)/1.2 Hahmlet,serif;letter-spacing:-.07em}
+footer p{margin:14px 0 24px;color:#cfc6c0}footer a{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;border-radius:29px;background:#fff;color:#1c1816;font-weight:700;text-decoration:none}
+@media (min-width:700px){.now,.grow{display:flex;flex-direction:row-reverse;align-items:flex-end;min-height:440px}.it .art{width:54%;margin:-10px -14px 0 0;align-self:flex-start}.it .t{flex:1;padding:0 0 36px 36px}}
+@media (hover:hover){.it .art{transition:transform .6s cubic-bezier(.2,.8,.2,1)}a.it:hover .art{transform:rotate(-3deg) scale(1.03)}}
+@media (prefers-reduced-motion:no-preference){#old li:after{animation:cut .5s cubic-bezier(.3,.9,.3,1) both;animation-delay:calc(.35s + var(--n)*.16s)}@keyframes cut{from{transform:scaleX(0)}}.now .art{animation:f 7s ease-in-out infinite}@keyframes f{50%{translate:0 -10px;rotate:-1.500deg}}}
+</style></head><body>
+<main>
+<header>
+<ul id="old" aria-hidden="true"></ul>
 <h1><img src="logo.png" alt="창업하는 대학생" width="874" height="685"></h1>
-<p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 필요한 게 있으면 눌러주세요.</p>
+<p>하루에 하나씩, 불편을 풀 아이템을 만들어 물어봐요.<br>쓰고 싶은 게 있으면 눌러주세요.</p>
+</header>
 <div id="l"></div>
+<footer><h2>요즘 뭐가<br>불편하세요?</h2><p>댓글로 알려주면 다음 아이템으로 만들어볼게요.</p><a href="https://www.instagram.com/startup_univ/">인스타에서 말하기</a></footer>
 </main>
-<script src="items.js?v=20"></script>
+<script src="items.js?v=30"></script>
 <script>{
-const S={now:'보기',drop:'구경하기',grow:'보기'},H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);
-if(old)location.replace(old.url);
-const row=x=>{const g=x.url?'a':'div';return `<${g} class="it ${x.state}"${x.url?` href="${x.url}"`:''}><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.url?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
-document.getElementById('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
+const H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);if(old)location.replace(old.url);
+const day=x=>`<img class="d" src="${x.id}.webp" alt="${x.day}">`;
+document.getElementById('l').innerHTML=ITEMS.map(x=>x.state==='next'?`<div class="it next">${day(x)}<span>${x.name}</span></div>`:x.state==='drop'?`<div class="it drop"><h2>${x.name}</h2><p>${x.about}</p></div>`:`<a class="it ${x.state}" href="${x.url}"><img class="art" src="${x.art}" alt=""><div class="t">${day(x)}<h2>${x.name}</h2><p>${x.about}</p><span class="go">구경하기</span></div></a>`).join('');
+document.getElementById('old').innerHTML=OLD.map(([t,x,y,r],n)=>`<li style="left:${x}%;top:${y}%;rotate:${r}deg;--n:${n}">${t}</li>`).join('');
 }</script>
 <script data-goatcounter="https://startupuniv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
