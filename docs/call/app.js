@@ -7,6 +7,7 @@ let view='talk',st=[],ed={},fix=null,old={},doc=null,saved=get('call2',[]);
 
 const at=k=>st.find(s=>s.k===k),val=k=>at(k)?.v,type=()=>{const p=val('place'),k=Object.keys(S.PLACES).find(k=>S.PLACES[k][0]===p);return k||S.guessPlace(p)},
 slots=()=>S.INTENTS[val('intent')].slots(type()),asksName=()=>!S.nameless(val('intent'),type());
+const LOOK={hospital:'#a9d8ff',hair:'#ffb9cf',food:'#ffdb70',work:'#b4e88f',apply:'#cdbbff',company:'#ffbe94',school:'#ffdb70',shop:'#ffbe94',home:'#cdbbff',cs:'#a9d8ff',etc:'#b4e88f'};
 const Q={place:()=>({k:'place',q:'어디에 전화해요?',sub:'가게나 병원 이름을 적어도 돼요',ph:'한빛치과',chips:Object.values(S.PLACES).filter(p=>p[0]!=='다른 곳').map(p=>p[0])}),
  intent:()=>{const t=type(),f=val('free'),g=f&&S.guessIntent(f,t);return f?{k:'intent',q:'이 중에 맞는 게 있어요?',ph:'다르게 적기',chips:[...g.map(i=>S.label(i,t)),CUSTOM]}:{k:'intent',q:'무슨 일로 전화해요?',sub:'없으면 편하게 적어주세요',ph:'예약 시간 바꾸고 싶어요',chips:[...S.PLACES[t][1].map(i=>S.label(i,t)),OTHER]}},
  name:()=>({k:'name',q:'이름이 뭐예요?',ph:'김00',chips:[...new Set([get('call1name',''),SKIP].filter(Boolean))]})};
@@ -38,8 +39,9 @@ const ask=moved=>{const q=next(),L=$('lines');L.replaceChildren();$('log').class
  const h=el('p',q.q,'q'+(moved?' in':'')),n=left(),sub=q.sub||(st.length&&n&&!fix?(n===1?'마지막 질문이에요':`질문 ${n}개 남았어요`):'');h.id='now';h.tabIndex=-1;if(sub)h.append(el('small',sub));L.append(h);
  $('form').hidden=q.k==='?';$('in').value='';$('in').placeholder=q.ph==='다르게 적기'?q.ph:'예: '+q.ph;
  const C=[...new Set([...(old[q.k]&&!Q[q.k]?[old[q.k]]:[]),...q.chips])];
- $('chips').replaceChildren(...C.map(c=>{const b=el('button',c,[OTHER,CUSTOM,SKIP].includes(c)?'lite':'');b.type='button';b.onclick=()=>answer(c);return b}));
- if(!st.length)for(const d of saved){const b=el('button','지난번: '+d.t,'lite');b.type='button';b.onclick=()=>{keep();st=d.st;ed=d.ed;fix=null;go('paper')};$('chips').append(b)}
+ const big=q.k==='place'||(q.k==='intent'&&!val('free'));$('chips').className=big?'tiles':'';
+ $('chips').replaceChildren(...C.map(c=>{const b=el('button',c,[OTHER,CUSTOM,SKIP].includes(c)?'lite':'');b.type='button';if(q.k==='place'){const i=Object.keys(S.PLACES).find(i=>S.PLACES[i][0]===c),v=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(v.namespaceURI,'use');u.setAttribute('href','#i-'+i);v.setAttribute('aria-hidden','true');v.append(u);b.style.background=LOOK[i];b.className='pic';b.append(v)}b.onclick=()=>answer(c);return b}));
+ if(!st.length)for(const d of [...saved].reverse()){const b=el('button','지난번: '+d.t,'lite');b.type='button';b.onclick=()=>{keep();st=d.st;ed=d.ed;fix=null;go('paper')};$('chips').prepend(b)}
  show('talk');if(moved){place();matchMedia('(pointer:fine)').matches&&!$('form').hidden?$('in').focus():h.focus({preventScroll:true})}else $('log').scrollTop=st.length?$('log').scrollHeight:0};
 const place=()=>{const L=$('log'),h=$('now');if(h)L.scrollTop=Math.min(L.scrollHeight,h.offsetTop-(L.clientHeight<330?6:14))};
 $('form').onsubmit=e=>{e.preventDefault();answer($('in').value)};
@@ -81,11 +83,11 @@ const turn=()=>{const L=$('pLog');for(const x of L.children){x.classList.add('pa
  if(step>=turns.length){synth?.cancel();e=add('끝까지 해냈어요. 이제 진짜로 걸어봐요','stage');$('pNext').textContent='한 번 더 하기'}
  else{const [a,b]=turns[step];add(a,'o');speak(a);e=add(b,'m now');$('pNext').textContent='말했어요'}
  label();L.scrollTop=Math.min(L.scrollHeight,e.offsetHeight>L.clientHeight-20?e.offsetTop-L.offsetTop-8:L.scrollHeight)};
-const start=()=>{step=0;$('pLog').replaceChildren(el('p','흰 말풍선을 소리 내서 읽어보세요','stage'));turns=[['여보세요?',doc.open],...doc.qa,['네, 알겠습니다',doc.end]];turn()};
+const start=()=>{step=0;$('pLog').replaceChildren(el('p','큰 글씨를 소리 내서 읽어보세요','stage'));turns=[['여보세요?',doc.open],...doc.qa,['네, 알겠습니다',doc.end]];turn()};
 $('pNext').onclick=()=>{if(step>=turns.length)return start();step++;turn()};$('pVoice').onclick=()=>{on=!on;if(!on)synth.cancel();label()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(view==='call'||view==='play'))history.back()});
 
-let was='';const render=f=>{const prev=was;was=view;synth?.cancel();if(view!=='call'&&view!=='play')awake(false);if(view==='talk')return ask(f);
+let was='';const render=f=>{document.body.style.setProperty('--c',val('place')?LOOK[type()]:'#b4e88f');const prev=was;was=view;synth?.cancel();if(view!=='call'&&view!=='play')awake(false);if(view==='talk')return ask(f);
  make();store();draw();if(view==='call')return call();if(view==='play'){$('pWho').textContent=doc.who+' 연습';show('play');awake(true);start();$('pNext').focus({preventScroll:true});return}
  show('paper');$('sheet').scrollTop=0;prev==='call'?$('goCall').focus({preventScroll:true}):prev==='play'?$('goPlay').focus({preventScroll:true}):$('sheet').focus({preventScroll:true})};
 const load=h=>{({view,st,ed,fix,old}=h?.st?h:{view:'talk',st:[],ed:{},fix:null,old:{}})};
