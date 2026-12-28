@@ -28,14 +28,12 @@ button.it{cursor:pointer}
 .s{font:400 18px/1 "Do Hyeon",sans-serif;padding:8px 11px;border:2px solid var(--ink)}
 button.it .s{background:var(--ink);color:#fff}
 button.it:hover .n{color:var(--blue)}
-.ft{margin:28px 0 0;font-size:14px;color:#555}
 h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
 </style>
 <main id="home">
 <h1><img src="logo.png" alt="창업하는 대학생" width="874" height="685"></h1>
 <p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 눌러서 직접 써보세요.</p>
 <div id="l"></div>
-<p class="ft">아이템을 열거나 버튼을 누른 사람 수만 세요. 이름이나 연락처는 받지 않아요.</p>
 </main>
 <style>
 #v{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff}#v[hidden]{display:none}
@@ -43,21 +41,18 @@ h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
 #v header button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:#fff;font:400 18px "Do Hyeon",sans-serif;cursor:pointer}
 #t{font:400 20px/1.2 "Do Hyeon",sans-serif}
 iframe{width:100%;height:100%;border:0}
-#w{display:block;width:100%;min-height:58px;border:0;background:var(--ink);color:#fff;font:400 21px "Do Hyeon",sans-serif;cursor:pointer}#w[hidden]{display:none}#w:disabled{background:#fff;color:var(--ink);border-top:2px solid var(--ink)}
+#w{display:grid;place-items:center;min-height:58px;padding:0 16px;text-align:center;background:var(--ink);color:#fff;font:400 20px/1.2 "Do Hyeon",sans-serif;text-decoration:none}#w[hidden]{display:none}
 </style>
-<section id="v" hidden><header><button id="b">목록</button><span id="t"></span></header><iframe id="f" title="아이템 시험판"></iframe><button id="w"></button></section>
+<section id="v" hidden><header><button id="b">목록</button><span id="t"></span></header><iframe id="f" title="아이템 시험판"></iframe><a id="w" href="https://www.instagram.com/startup_univ/">마음에 들면 인스타에서 응원해주세요</a></section>
 <script src="items.js"></script>
 <script>{
 const $=i=>document.getElementById(i),S={now:'써보기',drop:'구경하기',grow:'써보기'};
-let me='';try{me=localStorage.me||(localStorage.me=crypto.randomUUID())}catch{me=crypto.randomUUID()}
-const hit=async(item,kind)=>{const r=await fetch('/api/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item,kind,who:me})});if(!r.ok)throw r.status};   // 같은 사람은 아이템마다 한 번만 센다
 const row=x=>{const g=x.page?'button':'div';return `<${g} class="it ${x.state}" data-id="${x.id}"><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.page?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
 $('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
 const show=()=>{const x=ITEMS.find(i=>i.id===location.hash.slice(1)&&i.page);$('v').hidden=!x;$('home').inert=!!x;document.body.style.overflow=x?'hidden':'';
  if(!x){$('f').removeAttribute('src');return}
- $('t').textContent=x.name;$('f').src=x.page;$('w').hidden=x.state==='drop';$('w').disabled=false;$('w').textContent='이거 계속 만들어주세요';hit(x.id,'open').catch(()=>{})};
+ $('t').textContent=x.name;$('f').src=x.page;$('w').hidden=x.state==='drop'};
 $('l').onclick=e=>{const b=e.target.closest('button.it');if(b)location.hash=b.dataset.id};
 $('b').onclick=()=>{location.hash='home'};
-$('w').onclick=async()=>{const w=$('w'),x=location.hash.slice(1);w.disabled=true;w.textContent='보내는 중';try{await hit(x,'want');w.textContent='고마워요, 잘 만들어볼게요!'}catch{w.disabled=false;w.textContent='전송이 안 됐어요. 다시 눌러주세요'}};
 addEventListener('hashchange',show);show();
 }</script></body></html>
