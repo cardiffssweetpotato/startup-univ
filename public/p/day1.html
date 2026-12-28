@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공고 맞춤 경험 고르기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>:root{color-scheme:light}*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#111;font:16px/1.55 "IBM Plex Sans KR",sans-serif}
+main{max-width:640px;margin:auto;padding:26px 20px 40px}h1{font:400 clamp(32px,9vw,44px)/1.12 "Do Hyeon",sans-serif;margin:0 0 8px}p{margin:0 0 18px}
+label{display:block;font:400 20px "Do Hyeon",sans-serif;margin:18px 0 6px}textarea{width:100%;border:2px solid #111;border-radius:0;padding:12px;font:inherit;background:#fff;color:#111;resize:vertical}
+:focus-visible{outline:3px solid #1b3fd6;outline-offset:2px}#o{margin-top:22px}.p{background:#1b3fd6;color:#fff;padding:18px}.p b{display:block;font:400 25px/1.25 "Do Hyeon",sans-serif;margin:2px 0 8px}.r{border-bottom:1px solid #111;padding:12px 0}.m{font-size:14px;margin:18px 0 0;color:#444}</style></head><body><main>
+<h1>이 공고엔<br>어떤 경험을 쓰지?</h1><p>공고랑 내 경험을 넣으면 겹치는 게 많은 순서로 골라줘요. 지금 들어 있는 건 예시예요.</p>
+<label for="j">공고에 적힌 내용</label><textarea id="j" rows="4">데이터를 보고 콘텐츠 성과를 개선할 마케팅 인턴을 찾습니다. 여러 부서와 협업하며 스스로 문제를 찾아 해결하는 분이면 좋습니다.</textarea>
+<label for="x">내 경험, 한 줄에 하나씩</label><textarea id="x" rows="5">동아리 뉴스레터 제목을 바꿔가며 클릭률을 비교하고 구독자를 늘림
+카페 아르바이트하며 손님 불만을 듣고 주문 방식을 바꿈
+팀 프로젝트에서 역할을 나누고 발표를 맡음</textarea>
+<div id="o" aria-live="polite"></div>
+<p class="m">단어 뜻을 묶어서 비교하는 시험판이라 놓치는 게 있어요. 적은 내용은 이 화면에서만 쓰고 어디에도 보내지 않아요.</p>
+</main><script>{
+const K={'데이터':'데이터 분석 지표 성과 수치 통계 클릭률 전환율 엑셀 sql 비교 측정 조회수','콘텐츠':'콘텐츠 글 영상 카피 뉴스레터 sns 인스타 릴스 블로그 유튜브 편집 디자인 포스터','마케팅':'마케팅 홍보 광고 브랜드 캠페인 구독자 팔로워 프로모션 유입','협업':'협업 협력 팀 부서 동료 역할 조율 함께 커뮤니케이션 소통','문제 해결':'문제 해결 개선 바꿔 바꿈 불만 원인 효율 고쳤 줄임 줄였','고객':'고객 손님 사용자 응대 서비스 cs 민원 후기 불만','기획':'기획 제안 전략 아이디어 설계 행사 창업','주도성':'스스로 주도 자발 먼저 도전 만들 시작 맡음 맡아 리더 회장 대표','발표와 설득':'발표 설득 프레젠테이션 협상 영업 세일즈 제안서','글로벌':'글로벌 해외 영어 일본어 중국어 외국 번역 교환학생','꼼꼼함':'꼼꼼 정확 관리 일정 문서 정산 회계 운영 정리'};
+const T=s=>{s=s.toLowerCase();return Object.keys(K).filter(k=>K[k].split(' ').some(w=>s.includes(w)))};
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+const go=()=>{const j=T($('j').value),R=$('x').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({s,h:T(s).filter(k=>j.includes(k))})).sort((a,b)=>b.h.length-a.h.length),o=$('o');o.replaceChildren();
+ if(!$('j').value.trim()||!R.length){o.append(el('p','','공고와 경험을 하나 이상 적어주세요.'));return}
+ if(!R[0].h.length){o.append(el('p','','겹치는 게 없어요. 공고의 자격 요건을 더 넣거나 경험을 자세히 적어보세요.'));return}
+ const p=el('div','p','이걸 먼저 써요');p.append(el('b','',R[0].s),document.createTextNode('겹치는 점: '+R[0].h.join(', ')));o.append(p);
+ for(const r of R.slice(1))o.append(el('div','r',r.s+(r.h.length?' (겹치는 점: '+r.h.join(', ')+')':' (겹치는 점 없음)')))};
+for(const i of ['j','x']){$(i).oninput=go}go();
+}</script></body></html>
