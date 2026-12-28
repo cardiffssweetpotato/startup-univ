@@ -18,7 +18,7 @@ main{max-width:760px;margin:auto;padding:36px 20px 72px}
 h1{margin:0 0 20px}h1 img{display:block;width:min(82%,440px);height:auto;margin-left:-8px}
 .in{margin:0 0 40px;max-width:30em}
 .it{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:18px 0;min-height:64px}
-button.it{cursor:pointer}
+a.it{text-decoration:none}
 #l>:last-child{border-bottom:2px solid var(--ink)}
 .d{font:400 27px/1 "Nanum Pen Script",cursive;white-space:nowrap}
 .n{font:400 clamp(23px,6.4vw,32px)/1.2 "Do Hyeon",sans-serif}
@@ -26,8 +26,8 @@ button.it{cursor:pointer}
 .now .n span,.grow .n span{background:none}
 .a{grid-column:2/-1;margin:0;color:#444}
 .s{font:400 18px/1 "Do Hyeon",sans-serif;padding:8px 11px;border:2px solid var(--ink)}
-button.it .s{background:var(--ink);color:#fff}
-button.it:hover .n{color:var(--blue)}
+a.it .s{background:var(--ink);color:#fff}
+a.it:hover .n{color:var(--blue)}
 h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
 </style>
 <main id="home">
@@ -35,24 +35,10 @@ h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
 <p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 눌러서 직접 써보세요.</p>
 <div id="l"></div>
 </main>
-<style>
-#v{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff}#v[hidden]{display:none}
-#v header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:2px solid var(--ink)}
-#v header button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:#fff;font:400 18px "Do Hyeon",sans-serif;cursor:pointer}
-#t{font:400 20px/1.2 "Do Hyeon",sans-serif}
-iframe{width:100%;height:100%;border:0}
-#w{display:grid;place-items:center;min-height:58px;padding:0 16px;text-align:center;background:var(--ink);color:#fff;font:400 20px/1.2 "Do Hyeon",sans-serif;text-decoration:none}#w[hidden]{display:none}
-</style>
-<section id="v" hidden><header><button id="b">목록</button><span id="t"></span></header><iframe id="f" title="아이템 시험판"></iframe><a id="w" href="https://www.instagram.com/startup_univ/">마음에 들면 인스타에서 응원해주세요</a></section>
-<script src="items.js?v=6"></script>
+<script src="items.js?v=7"></script>
 <script>{
-const $=i=>document.getElementById(i),S={now:'써보기',drop:'구경하기',grow:'써보기'};
-const row=x=>{const g=x.page?'button':'div';return `<${g} class="it ${x.state}" data-id="${x.id}"><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.page?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
-$('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
-const show=()=>{const x=ITEMS.find(i=>i.id===location.hash.slice(1)&&i.page);$('v').hidden=!x;$('home').inert=!!x;document.body.style.overflow=x?'hidden':'';
- if(!x){$('f').removeAttribute('src');return}
- $('t').textContent=x.name;$('f').src=x.page;$('w').hidden=x.state==='drop'};
-$('l').onclick=e=>{const b=e.target.closest('button.it');if(b)location.hash=b.dataset.id};
-$('b').onclick=()=>{location.hash='home'};
-addEventListener('hashchange',show);show();
+const S={now:'써보기',drop:'구경하기',grow:'써보기'},H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);
+if(old)location.replace(old.url);
+const row=x=>{const g=x.url?'a':'div';return `<${g} class="it ${x.state}"${x.url?` href="${x.url}"`:''}><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.url?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
+document.getElementById('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
 }</script></body></html>
