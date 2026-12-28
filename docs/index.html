@@ -13,7 +13,7 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "IBM Plex Sans KR"
 button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 main{max-width:760px;margin:auto;padding:36px 20px 72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+.it *{word-break:keep-all}</style></head><body>
 <style>
 h1{margin:0 0 20px}h1 img{display:block;width:min(82%,440px);height:auto;margin-left:-8px}
 .in{margin:0 0 40px;max-width:30em}
@@ -29,13 +29,13 @@ a.it{text-decoration:none}
 a.it .s{background:var(--ink);color:#fff}
 a.it:hover .n{color:var(--blue)}
 h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
-</style>
+.it *{word-break:keep-all}</style>
 <main id="home">
 <h1><img src="logo.png" alt="창업하는 대학생" width="874" height="685"></h1>
 <p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 눌러서 직접 써보세요.</p>
 <div id="l"></div>
 </main>
-<script src="items.js?v=9"></script>
+<script src="items.js?v=10"></script>
 <script>{
 const S={now:'써보기',drop:'구경하기',grow:'써보기'},H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);
 if(old)location.replace(old.url);

@@ -54,3 +54,13 @@ h1{margin:0 0 0 -.03em;font:700 clamp(74px,22.400vw,132px)/1.1 Hahmlet,serif;let
 @media (max-height:480px){#tel{opacity:.16}h1{font-size:64px}#intro p{font-size:20px}#keys{flex-wrap:nowrap;overflow-x:auto}#keys button{flex:none}#say p{font-size:calc(24px*var(--f,1))}}
 @media (min-width:700px){#tel{filter:none;-webkit-mask-image:linear-gradient(90deg,#000 78%,#0000 98%);mask-image:linear-gradient(90deg,#000 78%,#0000 98%)}}
 #app{overflow:hidden;overflow:clip}
+
+#intro small{margin-top:8px;font-size:14.500px;line-height:1.45;color:var(--dim);letter-spacing:-.03em}
+#eg{position:absolute;z-index:0;right:max(-14px,calc(50vw - 330px));top:max(-34px,calc(38dvh - 330px));width:min(96vw,430px,56dvh);aspect-ratio:833/947;pointer-events:none}.on #eg{display:none}
+#eg div{position:absolute;left:36%;right:7%;top:28%;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-size:14px;line-height:1.42;letter-spacing:-.03em;word-break:keep-all}#eg div+div{opacity:0}
+#eg b{background:var(--ink);color:#fff;font-weight:600;padding:7px 13px;border-radius:17px 17px 5px 17px}
+#eg p{margin:0;background:#fff;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:5px 17px 17px 17px;box-shadow:0 12px 28px #4a3a3024}
+@media (prefers-reduced-motion:no-preference){#eg div{opacity:0;animation:eg 12s infinite both}#eg div:nth-child(2){animation-delay:4s}#eg div:nth-child(3){animation-delay:8s}#eg div:first-child{animation-delay:-.35s}@keyframes eg{0%{opacity:0;transform:translateY(10px)}3%,31%{opacity:1;transform:none}34%,100%{opacity:0;transform:none}}}
+@media (max-height:600px){#eg{display:none}}
+@media (min-width:700px) and (min-height:601px){#tel,#eg{width:min(430px,49dvh)}}
+@media (min-height:481px){#keys{max-height:54dvh}}
