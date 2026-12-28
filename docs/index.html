@@ -24,7 +24,7 @@ nav .l{display:none;color:#d9dce1}
 h1{position:relative;width:min(92%,390px);aspect-ratio:874/685;margin-left:-8px;filter:drop-shadow(0 5px 14px #000c);background:none}h1:before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#fff 20%,#d9dce1 52%,#8f949e 96%);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}h1 span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
 #hero p{margin:18px 0 24px;font-size:18px;color:#d3d6dc}
 h2{margin:56px 0 18px;font-size:23px;letter-spacing:-.04em}
-#l{display:grid;gap:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g .now,.g .next{grid-column:1/-1}
 .c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:24px;overflow:hidden;border:1px solid var(--ln);border-radius:16px;background:linear-gradient(150deg,#3b4049,#1d2025 62%)}
 .c:after{content:"";position:absolute;inset:0;border-radius:15px;box-shadow:inset 0 1px 0 #ffffff2b;pointer-events:none}
 .c small{font-size:16px;font-weight:650;color:#d5d8de}.c h3{margin:4px 0 0;font-size:30px;line-height:1.22;font-weight:750;letter-spacing:-.05em}.c p{margin-top:8px;color:var(--mut);font-size:16px;line-height:1.5}
@@ -33,6 +33,9 @@ h2{margin:56px 0 18px;font-size:23px;letter-spacing:-.04em}
 .now>div,.now .ar{z-index:2}.now>div{position:relative}.now:before{content:"";position:absolute;z-index:1;inset:34% 0 0;background:linear-gradient(transparent,#1b1e23 56%)}
 .ar{position:absolute;right:22px;bottom:22px;width:48px;height:48px;border:1.500px solid #ffffff70;border-radius:50%;display:grid;place-items:center}
 .ar svg{width:20px}svg{fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.past{min-height:250px;padding:18px}.past h3{font-size:22px}.past p{font-size:16px;margin-top:6px}.past img{position:absolute;right:-20px;top:-14px;width:62%;height:auto;rotate:7deg;opacity:.5;filter:grayscale(1)}.past>div{position:relative;z-index:2}.past:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#1d202500 6%,#1d2025 58%)}.past .ar{z-index:2;right:14px;top:14px;bottom:auto;width:42px;height:42px;background:#1d2025cc}
+nav#pg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:0;margin-top:26px}nav#pg[hidden]{display:none}#pg a,#pg i{display:grid;place-items:center;min-width:48px;height:50px;padding:0 10px;font-style:normal;font-weight:700;font-size:18px}#pg a{border:1px solid #ffffff40;border-radius:10px;background:var(--p)}#pg i{min-width:16px;padding:0}#pg [aria-current]{background:var(--bt);color:#16181d;border-color:transparent}
+#item{scroll-margin-top:16px}
 .next{background:radial-gradient(120% 90% at 85% 10%,#e9ebee,#8b909a 26%,#363a43 56%,#1c1f24 80%)}
 #how{border:1px solid var(--ln);border-radius:16px;background:linear-gradient(160deg,#2b2e36,#1f2227);display:grid;padding:8px 24px}
 #how li{display:grid;grid-template-columns:30px 1fr;gap:2px 18px;padding:19px 0;border-top:1px solid var(--ln)}#how li:first-child{border:0}
@@ -45,7 +48,7 @@ h2{margin:56px 0 18px;font-size:23px;letter-spacing:-.04em}
 nav .l{display:block}
 #hero{padding:70px 0 50px}#hero .ph{width:min(50vw,600px);right:-34px;top:44px}#hero .arc{width:560px;height:560px;right:-60px;top:-10px}
 h1{width:min(44vw,500px)}#hero p{font-size:20px}
-#l{grid-template-columns:1.300fr 1fr}.c,.now{min-height:400px}.now{order:-1}
+.g{grid-template-columns:repeat(4,1fr)}.g .now{grid-column:span 2}.g .next{grid-column:span 2}.c,.now{min-height:400px}.past{min-height:290px}.now{order:-1}
 #how{grid-template-columns:repeat(5,1fr);padding:28px 12px}#how li{display:block;padding:0 16px;border:0;border-left:1px solid var(--ln)}#how b,#how span{display:block}#how b{margin:12px 0 3px}
 #cta{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:40px;padding:48px 44px}#cta:before{background:linear-gradient(90deg,#15171c8c,#15171c33 50%,#15171c80)}#cta div{text-align:right}#cta p{margin:0 0 18px}}
 @media (prefers-reduced-motion:no-preference){#hero .ph{animation:f 7s ease-in-out infinite}@keyframes f{50%{translate:0 -12px;rotate:-1.500deg}}}
@@ -56,7 +59,8 @@ h1{width:min(44vw,500px)}#hero p{font-size:20px}
 <h1><span>창업하는 대학생</span></h1>
 <p>하루에 하나씩, 불편을 풀<br>아이템을 만들어 물어봐요.</p>
 <a class="bt" id="today">오늘의 아이템 보기</a></section>
-<h2 id="item">아이템</h2><div id="l"></div>
+<div id="real" hidden><h2>진짜로 만드는 중</h2><div id="rl" class="g"></div></div>
+<h2 id="item">아이템</h2><div id="l" class="g"></div><nav id="pg" aria-label="페이지" hidden></nav>
 <h2 id="way">이렇게 해요</h2>
 <ol id="how">
 <li><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><b>찾아요</b><span>요즘 다들 겪는 불편 하나</span></li>
@@ -67,12 +71,14 @@ h1{width:min(44vw,500px)}#hero p{font-size:20px}
 </ol>
 <section id="cta"><h2 class="big">요즘 뭐가<br>불편하세요?</h2><div><p>댓글로 알려주시면 다음 아이템으로 만들어볼게요.</p><a class="bt" href="https://www.instagram.com/startup_univ/">인스타에서 알려주기</a></div></section>
 </main>
-<script src="items.js?v=42"></script>
+<script src="items.js?v=50"></script><script src="pages.js?v=1"></script>
 <script>{
-const $=i=>document.getElementById(i),H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);if(old)location.replace(old.url);
-const now=ITEMS.find(x=>x.url);$('today').href=now.url;
-const live=ITEMS.filter(x=>x.url).map(x=>`<a class="c now" href="${x.url}">${x.art?`<img src="${x.art}" alt="">`:''}<div><small>${x.day}</small><h3>${x.name}</h3><p>${x.about}</p></div><i class="ar"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></i></a>`);
-const next=ITEMS.filter(x=>x.state==='next').map(x=>`<div class="c next"><small>${x.day}</small><h3>${x.name}</h3><p>${x.about}</p></div>`);
-$('l').innerHTML=[...live,...next].join('');
+const $=i=>document.getElementById(i),H=location.hash.slice(1),old=ITEMS.find(x=>'day'+x.n===H&&x.url);if(old)location.replace(old.url);
+const list=[...ITEMS].sort((a,b)=>b.n-a.n),top=list[0],real=list.filter(x=>x.real);$('today').href=top.url;
+const ar='<i class="ar"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></i>';
+const card=x=>{const T=x.url?'a':'div',big=x===top;return`<${T} class="c ${big?'now':'past'}"${x.url?` href="${x.url}"`:''}>${x.art?`<img src="${x.art}" alt=""${big?'':' loading="lazy"'}>`:''}<div><small>DAY ${x.n}</small><h3>${x.name}</h3><p>${x.about}</p></div>${x.url?ar:''}</${T}>`};
+const next=`<div class="c next"><small>DAY ${top.n+1}</small><h3>내일은 어떤<br>불편일까요?</h3><p>내일 올라와요</p></div>`;
+$('rl').innerHTML=real.map(x=>card(x).replace('"c now"','"c past"')).join('');$('real').hidden=!real.length;
+paged({list,nav:$('pg'),top:$('item'),label:'페이지',draw:(a,p)=>{const h=a.map(card);if(p===1)h.splice(1,0,next);$('l').innerHTML=h.join('')}});
 }</script>
 <script data-goatcounter="https://startupuniv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

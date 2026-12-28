@@ -1,6 +1,6 @@
-// 새 아이템은 맨 위에 한 줄 추가. 화면 이미지는 art. 첫 화면의 큰 그림은 laptop.webp
-// state: 'now' 물어보는 중, 'grow' 키우는 중, 'drop' 버림, 'next' 내일 올라올 것
+// 매일 한 줄만 추가하면 된다. 순서 정리와 페이지 나누기는 알아서 된다
+// { n: 1, name: '줄바꿈은<br>이렇게', about: '한 줄 설명', url: '소개 페이지/', art: '화면 이미지' }
+// real: true 를 붙이면 진짜로 만드는 아이템으로 맨 위에 계속 보인다
 const ITEMS = [
-  { id: 'day2', day: 'DAY 2', name: '내일은 어떤<br>불편일까요?', about: '내일 올라와요', state: 'next' },
-  { id: 'day1', day: 'DAY 1', name: '전화 걸기<br>전에 1분', about: '전화 내용을 설명하면, 할 말을 대본으로 써주는 서비스', state: 'now', url: 'call/', art: 'call/step3.webp' },
+  { n: 1, name: '전화 걸기<br>전에 1분', about: '전화 내용을 설명하면, 할 말을 대본으로 써주는 서비스', url: 'call/', art: 'call/step3.webp' },
 ]
