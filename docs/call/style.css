@@ -31,9 +31,13 @@ h1{margin:0 0 0 -.03em;font:700 clamp(74px,22.400vw,132px)/1.1 Hahmlet,serif;let
 .tone{display:flex;gap:4px;margin:14px -6px 18px;padding:4px;border-radius:24px;background:#7a0f0673;width:fit-content}
 .tone button{min-height:40px;padding:0 15px;border-radius:20px;font-size:15px;font-weight:600;white-space:nowrap}.tone [aria-pressed=true]{background:#fff;color:var(--ink)}
 .op p{margin:0 0 9px;font-size:clamp(25px,7vw,31px);line-height:1.34;font-weight:700;letter-spacing:-.045em}.op p:last-child{margin:0}
-.si{padding:8px 24px 6px}.si section{padding:18px 0 17px;border-bottom:1px solid #1c181617}.si section:last-of-type{border:0}
-.si h3{margin:0 0 9px;font-size:15.500px;font-weight:600;color:var(--red);letter-spacing:-.015em}
-.si p{margin:0 0 8px;font-size:19px;line-height:1.42;font-weight:600;letter-spacing:-.03em}.si p:last-child{margin:0}
+.si{padding:20px 24px 8px}.si h3{margin:0 0 6px;font-size:15.500px;font-weight:600;color:var(--dim)}
+.si section{border-bottom:1px solid #1c18161a}.si section:last-of-type{border:0}
+.si section>button{position:relative;display:block;width:100%;min-height:58px;padding:15px 34px 15px 0;text-align:left;font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.si section>button:before,.si section>button:after{content:"";position:absolute;right:2px;top:29px;width:16px;height:2.500px;margin-top:-1px;border-radius:2px;background:var(--red);transition:transform .25s}.si section>button:after{transform:rotate(90deg)}.si [aria-expanded=true]{color:var(--red)}.si [aria-expanded=true]:after{transform:none}
+.an{padding:0 0 18px}.an small{display:block;margin:-6px 0 12px;font-size:15px;line-height:1.45;color:var(--dim)}
+.an p{margin:0 0 8px;padding:13px 16px;border-radius:5px 20px 20px 20px;background:#f3efec;font-size:19px;line-height:1.42;font-weight:600;letter-spacing:-.035em}.an p:last-child{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.opts button{min-height:48px;padding:0 19px;border-radius:24px;background:#fff;border:1.500px solid var(--ink);font-weight:600}
 .go{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 16px 16px}.go button{min-height:54px;padding:0 20px;border-radius:27px;background:var(--ink);color:#fff;font-weight:600}.go button+button{background:#1c18160f;color:var(--ink)}
 .blank{padding:0 6px;border-radius:7px;background:#ffffff33}.si .blank{background:#1c181614}
 
