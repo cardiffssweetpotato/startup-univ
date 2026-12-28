@@ -1,25 +1,70 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공고 맞춤 경험 고르기</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>전화 걸기 전에 1분</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<style>:root{color-scheme:light}*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#111;font:16px/1.55 "IBM Plex Sans KR",sans-serif}
-main{max-width:640px;margin:auto;padding:26px 20px 40px}h1{font:400 clamp(32px,9vw,44px)/1.12 "Do Hyeon",sans-serif;margin:0 0 8px}p{margin:0 0 18px}
-label{display:block;font:400 20px "Do Hyeon",sans-serif;margin:18px 0 6px}textarea{width:100%;border:2px solid #111;border-radius:0;padding:12px;font:inherit;background:#fff;color:#111;resize:vertical}
-:focus-visible{outline:3px solid #1b3fd6;outline-offset:2px}#o{margin-top:22px}.p{background:#1b3fd6;color:#fff;padding:18px}.p b{display:block;font:400 25px/1.25 "Do Hyeon",sans-serif;margin:2px 0 8px}.r{border-bottom:1px solid #111;padding:12px 0}.m{font-size:14px;margin:18px 0 0;color:#444}</style></head><body><main>
-<h1>이 공고엔<br>어떤 경험을 쓰지?</h1><p>공고랑 내 경험을 넣으면 겹치는 게 많은 순서로 골라줘요. 지금 들어 있는 건 예시예요.</p>
-<label for="j">공고에 적힌 내용</label><textarea id="j" rows="4">데이터를 보고 콘텐츠 성과를 개선할 마케팅 인턴을 찾습니다. 여러 부서와 협업하며 스스로 문제를 찾아 해결하는 분이면 좋습니다.</textarea>
-<label for="x">내 경험, 한 줄에 하나씩</label><textarea id="x" rows="5">동아리 뉴스레터 제목을 바꿔가며 클릭률을 비교하고 구독자를 늘림
-카페 아르바이트하며 손님 불만을 듣고 주문 방식을 바꿈
-팀 프로젝트에서 역할을 나누고 발표를 맡음</textarea>
-<div id="o" aria-live="polite"></div>
-<p class="m">단어 뜻을 묶어서 비교하는 시험판이라 놓치는 게 있어요. 적은 내용은 이 화면에서만 쓰고 어디에도 보내지 않아요.</p>
-</main><script>{
-const K={'데이터':'데이터 분석 지표 성과 수치 통계 클릭률 전환율 엑셀 sql 비교 측정 조회수','콘텐츠':'콘텐츠 글 영상 카피 뉴스레터 sns 인스타 릴스 블로그 유튜브 편집 디자인 포스터','마케팅':'마케팅 홍보 광고 브랜드 캠페인 구독자 팔로워 프로모션 유입','협업':'협업 협력 팀 부서 동료 역할 조율 함께 커뮤니케이션 소통','문제 해결':'문제 해결 개선 바꿔 바꿈 불만 원인 효율 고쳤 줄임 줄였','고객':'고객 손님 사용자 응대 서비스 cs 민원 후기 불만','기획':'기획 제안 전략 아이디어 설계 행사 창업','주도성':'스스로 주도 자발 먼저 도전 만들 시작 맡음 맡아 리더 회장 대표','발표와 설득':'발표 설득 프레젠테이션 협상 영업 세일즈 제안서','글로벌':'글로벌 해외 영어 일본어 중국어 외국 번역 교환학생','꼼꼼함':'꼼꼼 정확 관리 일정 문서 정산 회계 운영 정리'};
-const T=s=>{s=s.toLowerCase();return Object.keys(K).filter(k=>K[k].split(' ').some(w=>s.includes(w)))};
-const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
-const go=()=>{const j=T($('j').value),R=$('x').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({s,h:T(s).filter(k=>j.includes(k))})).sort((a,b)=>b.h.length-a.h.length),o=$('o');o.replaceChildren();
- if(!$('j').value.trim()||!R.length){o.append(el('p','','공고와 경험을 하나 이상 적어주세요.'));return}
- if(!R[0].h.length){o.append(el('p','','겹치는 게 없어요. 공고의 자격 요건을 더 넣거나 경험을 자세히 적어보세요.'));return}
- const p=el('div','p','이걸 먼저 써요');p.append(el('b','',R[0].s),document.createTextNode('겹치는 점: '+R[0].h.join(', ')));o.append(p);
- for(const r of R.slice(1))o.append(el('div','r',r.s+(r.h.length?' (겹치는 점: '+r.h.join(', ')+')':' (겹치는 점 없음)')))};
-for(const i of ['j','x']){$(i).oninput=go}go();
+<style>
+:root{color-scheme:light;--ink:#111;--blue:#1b3fd6;--big:"Do Hyeon",sans-serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "IBM Plex Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:640px;margin:auto;padding:22px 18px 36px}[hidden]{display:none!important}
+h1{font:400 clamp(34px,10vw,48px)/1.1 var(--big);margin:0 0 8px}p{margin:0 0 16px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+#s{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+#s button{min-height:84px;padding:12px;text-align:left;background:#fff;border:0;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);font:400 21px/1.15 var(--big)}
+#s button:last-child:nth-child(odd){grid-column:1/-1;min-height:62px}
+#s button:hover{background:#eef1fd}#s button:active{background:var(--blue);color:#fff}
+.back{min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+label{display:grid;grid-template-columns:104px 1fr;align-items:center;border-bottom:2px solid var(--ink);font:400 18px/1.15 var(--big)}
+input{width:100%;min-height:52px;border:0;padding:8px 0;background:none;color:inherit;font:16px "IBM Plex Sans KR",sans-serif;border-radius:0}input::placeholder{color:#6b6b6b}
+input:focus-visible{outline:0;background:#eef1fd}
+.say{background:var(--blue);color:#fff;padding:16px;margin:20px 0 18px;font:400 24px/1.35 var(--big)}
+.say small,.k{display:block;font:600 14px/1.4 "IBM Plex Sans KR",sans-serif;margin:0 0 6px}
+i{font-style:normal;border-bottom:3px dotted currentColor}
+dl{margin:0;border-top:2px solid var(--ink)}dt{padding:12px 0 2px;color:#444}dd{margin:0;padding:0 0 12px;border-bottom:1px solid var(--ink);font:400 20px/1.35 var(--big)}
+.go{position:sticky;bottom:12px;width:100%;min-height:60px;margin:18px 0;background:var(--ink);color:#fff;border:0;font:400 23px var(--big);box-shadow:0 0 0 12px #fff}
+.m{font-size:14px;color:#444;margin:0}
+#c{position:fixed;inset:0;background:#111;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#c header{display:flex;justify-content:space-between;align-items:center;padding:8px 18px}
+#c .back{color:#fff}
+#n{overflow:auto;display:flex;flex-direction:column;padding:4px 18px 14px}#n>div{margin:auto 0}
+#n p{font:400 clamp(30px,8.6vw,46px)/1.3 var(--big);margin:0 0 12px;animation:u .22s ease-out}#n .k{color:#a9bbff;font-size:16px}
+@keyframes u{from{transform:translateY(14px);opacity:.2}}
+#k{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#555;border-top:2px solid #555;max-height:56vh;overflow:auto}
+#k button{min-height:clamp(50px,8.4vh,72px);padding:8px 14px;text-align:left;background:#222;color:#fff;border:0;font:400 18px/1.2 var(--big)}
+#k .on{background:#fff;color:#111}#k .x{background:var(--blue)}#k .x.on{background:#fff}
+@media (min-width:700px){#c header,#n,#k{padding-left:calc(50vw - 320px);padding-right:calc(50vw - 320px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main id="a"><h1>전화 걸기 전에<br>딱 1분</h1><p>어떤 전화예요? 고르면 첫마디랑, 상대가 물어볼 말에 할 대답이 나와요.</p><div id="s"></div></main>
+<main id="b" hidden><button class="back" id="r">다른 전화 고르기</button><h1 id="h"></h1><div id="f"></div>
+<div class="say"><small>이렇게 시작해요</small><div id="o"></div></div><span class="k">상대가 이렇게 말하면</span><dl id="q"></dl>
+<button class="go" id="g">통화할 때 볼 화면 띄우기</button><p class="m">적은 내용은 이 기기에만 저장하고 어디에도 보내지 않아요. 가게나 병원마다 묻는 말은 조금씩 달라요.</p></main>
+<section id="c" hidden aria-label="통화할 때 볼 화면"><header><span id="z"></span><button class="back" id="e">닫기</button></header><div id="n" aria-live="polite"></div><div id="k"></div></section>
+<script>{
+// {칸 이름|받침 있을 때/없을 때}
+const C=[
+['병원 예약 잡기',{이름:'김민수',언제:'수요일 오후',증상:'사랑니 통증'},['안녕하세요, 진료 예약하려고 전화드렸어요.','{언제}에 가능한 시간 있을까요?'],[['성함이 어떻게 되세요?','{이름}입니다.'],['저희 병원 처음이세요?','네, 처음이에요. (가본 적 있으면) 아니요, 전에 간 적 있어요.'],['어디가 불편하세요?','{증상} 때문에요.'],['그 시간은 다 찼어요','그럼 제일 빨리 되는 날이 언제예요?']],'네, 그럼 그때 갈게요. 감사합니다.'],
+['예약 바꾸기',{이름:'김민수','원래 예약':'목요일 3시','바꿀 날':'금요일 오후'},['안녕하세요, {원래 예약}에 예약한 {이름|이라고/라고} 하는데요.','예약을 다른 날로 바꿀 수 있을까요?'],[['언제로 바꿔드릴까요?','{바꿀 날} 괜찮을까요?'],['그날은 다 찼어요','그럼 제일 빨리 되는 날이 언제예요?'],['변경 수수료가 있어요','얼마인지 먼저 알려주실 수 있을까요?'],['그냥 취소해 드릴까요?','아니요, 되는 날로 바꾸고 싶어요.']],'네, 바꿔주셔서 감사합니다.'],
+['알바 그만두기',{이름:'김민수','마지막 날':'1월 20일',이유:'학교 일정'},['사장님, 안녕하세요. {이름}입니다. 지금 통화 괜찮으세요?','다름이 아니라, {마지막 날}까지만 일할 수 있을 것 같아서 미리 말씀드려요.'],[['갑자기 왜?','{이유} 때문에 계속하기가 어려울 것 같아요.'],['조금만 더 해주면 안 돼?','죄송해요, 그 뒤로는 어려울 것 같아요. 그때까지는 책임지고 할게요.'],['대신할 사람은?','사람 구하시면 인수인계는 제가 잘 해둘게요.'],['다시 생각해 봐','생각 많이 하고 말씀드리는 거예요. 죄송합니다.']],'네, 남은 날까지 열심히 할게요. 감사합니다.'],
+['알바 지원 문의',{'공고 본 곳':'알바 앱','되는 시간':'평일 저녁','면접 되는 날':'내일 오후'},['안녕하세요, {공고 본 곳}에서 알바 공고 보고 전화드렸어요.','아직 사람 구하고 계신가요?'],[['경험 있어요?','네, 비슷한 일 해봤어요. (처음이면) 처음인데 금방 배울 수 있어요.'],['언제 일할 수 있어요?','{되는 시간}에 할 수 있어요.'],['면접 언제 올 수 있어요?','{면접 되는 날}에 갈 수 있어요. 챙겨갈 게 있을까요?'],['이미 구했어요','아, 네. 알려주셔서 감사합니다.']],'네, 그럼 그때 뵙겠습니다. 감사합니다.'],
+['환불, 교환 문의',{물건:'운동화','산 날':'지난주 토요일',이유:'사이즈가 안 맞아서'},['안녕하세요, {산 날}에 {물건|을/를} 샀는데요.','환불이 되는지 여쭤보려고 전화드렸어요.'],[['주문번호가 어떻게 되세요?','잠시만요, 지금 불러드릴게요.'],['왜 환불하시려고요?','{이유}요.'],['환불은 어려워요','어떤 이유로 안 되는지, 교환은 되는지 알려주실 수 있을까요?'],['담당자가 연락드릴게요','언제쯤 연락 주실까요? 담당자분 성함도 알 수 있을까요?']],'네, 확인해 주셔서 감사합니다.'],
+['배달이 잘못 왔을 때',{문제:'콜라가 빠져 있어요','우리 집 주소':'신촌로 12, 301호'},['안녕하세요, 방금 배달받은 사람인데요.','{문제}. 확인해 주실 수 있을까요?'],[['주소가 어떻게 되세요?','{우리 집 주소|이에요/예요}.'],['다시 보내드릴까요?','네, 다시 보내주세요. (환불이 낫다면) 그것만 환불해 주세요.'],['앱으로 문의해 주세요','네, 앱에도 남길게요. 가게에서도 확인 부탁드려요.'],['저희는 넣었는데요','받은 그대로 사진 찍어서 보내드릴게요. 어디로 보내면 될까요?']],'네, 감사합니다.'],
+['집주인에게 수리 부탁',{'우리 집':'301호',고장:'보일러가 안 켜져요',언제부터:'어제 저녁','집에 있는 때':'평일 저녁'},['안녕하세요, {우리 집} 사는 사람인데요.','{고장}. 봐주실 수 있을까요?'],[['언제부터 그랬어요?','{언제부터}부터요.'],['언제 집에 있어요?','{집에 있는 때}에 있어요.'],['직접 고치고 말해줘요','네, 그럼 견적 먼저 보내드리고 괜찮다고 하시면 할게요.'],['그건 직접 내셔야죠','계약서 한번 보고 다시 전화드릴게요.']],'네, 그럼 연락 기다릴게요. 감사합니다.'],
+['오늘 못 나갈 때',{이름:'김민수',이유:'열이 많이 나서'},['안녕하세요, {이름}입니다. 급하게 말씀드릴 게 있어서요.','{이유} 오늘은 못 나갈 것 같아요. 죄송합니다.'],[['많이 안 좋아?','네, 오늘은 어려울 것 같아요. 더 일찍 말씀 못 드려서 죄송해요.'],['대신할 사람 있어?','지금 바로 물어보고 알려드릴게요.'],['내일은 나올 수 있어?','오늘 상태 보고 저녁까지 말씀드릴게요.'],['잠깐이라도 못 와?','죄송해요, 오늘은 정말 어려울 것 같아요.']],'네, 이해해 주셔서 감사합니다.'],
+['다른 전화',{이름:'김민수','물어볼 것':'서류를 어디에 내는지',상황:'어제 신청했는데 안내를 못 받았어요'},['안녕하세요, {물어볼 것} 여쭤보려고 전화드렸어요.'],[['누구세요?','{이름|이라고/라고} 합니다.'],['무슨 일이세요?','{상황}.'],['제 담당이 아닌데요','그럼 어느 번호로 걸면 될까요?'],['확인하고 연락드릴게요','네, 언제쯤 연락 주실까요?']],'네, 알려주셔서 감사합니다.']];
+const W=['잠시만요, 확인하고 바로 말씀드릴게요.','죄송한데 한 번만 다시 말씀해 주시겠어요?','제가 알아보고 다시 전화드려도 될까요?'];
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+let D={},x=null,w=0,lock=null;try{D=JSON.parse(localStorage.call1)||{}}catch{}
+const at=k=>k==='이름'?k:x[0]+'/'+k;const save=()=>{try{localStorage.call1=JSON.stringify(D)}catch{}};
+const end=s=>{const c=s.trim().slice(-1),n=c.charCodeAt(0);return n>=0xAC00&&n<=0xD7A3?(n-0xAC00)%28>0:'013678lmnr'.includes(c.toLowerCase())};
+const put=(e,t)=>{e.replaceChildren();let p=0;for(const m of t.matchAll(/\{([^|}]+)(?:\|([^/}]+)\/([^}]+))?\}/g)){e.append(t.slice(p,m.index));const v=(D[at(m[1])]||'').trim();e.append(v||el('i',m[1]));if(m[2])e.append(end(v||m[1])?m[2]:m[3]);p=m.index+m[0].length}e.append(t.slice(p));return e};
+const draw=()=>{$('o').replaceChildren(...x[2].map(t=>put(el('div'),t)));$('q').replaceChildren(...x[3].flatMap(([a,b])=>[el('dt',a),put(el('dd'),b)]))};
+const open=c=>{x=c;$('a').hidden=true;$('b').hidden=false;$('h').textContent=c[0];$('f').replaceChildren(...Object.entries(c[1]).map(([k,v])=>{const l=el('label',k),i=el('input');i.placeholder='예) '+v;i.value=D[at(k)]||'';i.autocomplete='off';i.oninput=()=>{D[at(k)]=i.value;save();draw()};l.append(i);return l}));draw();scrollTo(0,0)};
+const say=(k,T,b)=>{for(const y of $('k').children)y.classList.toggle('on',y===b);const d=el('div');d.append(el('span',k,'k'),...T.map(t=>put(el('p'),t)));$('n').replaceChildren(d);$('n').scrollTop=0};
+const call=()=>{$('c').hidden=false;$('b').inert=true;$('z').textContent=x[0];w=0;const K=[];const add=(n,k,f,c)=>{const b=el('button',n,c);b.onclick=()=>say(k,f(),b);K.push(b)};
+ add('첫마디','내가 먼저 말해요',()=>x[2]);for(const [a,b] of x[3])add(a,'이렇게 대답해요',()=>[b]);add('끊을 때','마무리는 이렇게',()=>[x[4]]);
+ const s=el('button','말이 막혔어요','x');s.style.gridColumn=K.length%2?'auto':'1/-1';s.onclick=()=>say('시간을 버는 한마디',[W[w++%3]],s);K.push(s);
+ $('k').replaceChildren(...K);K[0].click();try{navigator.wakeLock?.request('screen').then(l=>{$('c').hidden?l.release():lock=l},()=>{})}catch{}};
+$('s').append(...C.map(c=>{const b=el('button',c[0]);b.onclick=()=>open(c);return b}));
+$('r').onclick=()=>{$('b').hidden=true;$('a').hidden=false;scrollTo(0,0)};
+$('g').onclick=call;$('e').onclick=()=>{$('c').hidden=true;$('b').inert=false;lock?.release();lock=null};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('c').hidden)$('e').click()});
 }</script></body></html>
