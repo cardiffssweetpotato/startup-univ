@@ -3,7 +3,7 @@
 <title>창업하는 대학생</title>
 <meta name="description" content="하루에 하나씩, 불편을 풀 아이템을 검증합니다">
 <meta property="og:title" content="창업하는 대학생">
-<meta property="og:description" content="하루에 하나씩, 불편을 풀 아이템을 검증합니다. 눌러서 직접 써보세요.">
+<meta property="og:description" content="하루에 하나씩, 불편을 풀 아이템을 검증합니다. 필요한 게 있으면 눌러주세요.">
 <link rel="canonical" href="https://cardiffssweetpotato.github.io/startup-univ/"><link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Pen+Script&display=swap">
 <style>
@@ -16,7 +16,7 @@ main{max-width:760px;margin:auto;padding:36px 20px 72px}
 .it *{word-break:keep-all}</style></head><body>
 <style>
 h1{margin:0 0 20px}h1 img{display:block;width:min(82%,440px);height:auto;margin-left:-8px}
-.in{margin:0 0 40px;max-width:30em}
+.in{word-break:keep-all;margin:0 0 40px;max-width:30em}
 .it{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:18px 0;min-height:64px}
 a.it{text-decoration:none}
 #l>:last-child{border-bottom:2px solid var(--ink)}
@@ -32,12 +32,12 @@ h2{font:400 34px/1 "Nanum Pen Script",cursive;margin:44px 0 12px}
 .it *{word-break:keep-all}</style>
 <main id="home">
 <h1><img src="logo.png" alt="창업하는 대학생" width="874" height="685"></h1>
-<p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 눌러서 직접 써보세요.</p>
+<p class="in">하루에 하나씩, 불편을 풀 아이템을 검증합니다. 필요한 게 있으면 눌러주세요.</p>
 <div id="l"></div>
 </main>
-<script src="items.js?v=10"></script>
+<script src="items.js?v=20"></script>
 <script>{
-const S={now:'써보기',drop:'구경하기',grow:'써보기'},H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);
+const S={now:'보기',drop:'구경하기',grow:'보기'},H=location.hash.slice(1),old=ITEMS.find(x=>x.id===H&&x.url);
 if(old)location.replace(old.url);
 const row=x=>{const g=x.url?'a':'div';return `<${g} class="it ${x.state}"${x.url?` href="${x.url}"`:''}><span class="d">${x.day}</span><span class="n"><span>${x.name}</span></span>${x.url?`<span class="s">${S[x.state]}</span>`:'<span></span>'}${x.about?`<span class="a">${x.about}</span>`:''}</${g}>`};
 document.getElementById('l').innerHTML='<h2>Archive</h2>'+ITEMS.map(row).join('');
