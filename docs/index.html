@@ -17,7 +17,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
 main{overflow:hidden;padding:0 var(--g) calc(40px + env(safe-area-inset-bottom))}
 nav{position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:30px;padding:calc(20px + env(safe-area-inset-top)) 0 0}
 nav .l{display:none;color:#d9dce1}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:10px;background:var(--bt);color:#16181d;font-weight:750;transition:filter .2s}.bt:hover{filter:brightness(1.12)}nav .bt{min-height:46px;padding:0 20px;border-radius:23px;font-size:16px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:10px;background:var(--bt);color:#16181d;font-weight:750;transition:filter .2s}.bt:hover{filter:brightness(1.12)}nav .ig{width:50px;min-height:50px;padding:0;border-radius:50%}.ig svg{width:26px;stroke-width:2}.ig path{stroke-width:2.800}
 #hero{position:relative;padding:min(84vw,400px) 0 0}
 #hero .ph{position:absolute;z-index:-1;right:calc(50% - min(48vw,230px));top:2px;width:min(96vw,460px);height:auto;filter:drop-shadow(0 34px 34px #000b)}
 #hero .arc{position:absolute;z-index:-2;right:-90px;top:-30px;width:400px;height:400px;border:1.500px solid #ffffff30;border-radius:50%;-webkit-mask:linear-gradient(200deg,#000 30%,transparent 72%);mask:linear-gradient(200deg,#000 30%,transparent 72%)}
@@ -51,7 +51,7 @@ h1{width:min(44vw,500px)}#hero p{font-size:20px}
 @media (prefers-reduced-motion:no-preference){#hero .ph{animation:f 7s ease-in-out infinite}@keyframes f{50%{translate:0 -12px;rotate:-1.500deg}}}
 </style></head><body>
 <main>
-<nav><a class="l" href="#item">아이템</a><a class="l" href="#way">하는 방법</a><a class="bt" href="https://www.instagram.com/startup_univ/">인스타그램</a></nav>
+<nav><a class="l" href="#item">아이템</a><a class="l" href="#way">하는 방법</a><a class="bt ig" href="https://www.instagram.com/startup_univ/" aria-label="인스타그램으로 가기"><svg viewBox="0 0 24 24"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.300"/><path d="M17.400 6.600h.01"/></svg></a></nav>
 <section id="hero"><i class="arc"></i><img class="ph" src="laptop.webp" alt="코드가 켜진 노트북과 공책" width="1200" height="1146">
 <h1><span>창업하는 대학생</span></h1>
 <p>하루에 하나씩, 불편을 풀<br>아이템을 만들어 물어봐요.</p>
