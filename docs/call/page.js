@@ -17,21 +17,10 @@ const D=[
  ['배송비를 내라고 할 때','얼마를 돌려받는지까지 물어보세요',['얼마인지 먼저 알 수 있을까요?','그럼 돌려받는 돈은 총 얼마예요?']],
  ['확인하고 연락 준다고 할 때','언제까지인지 꼭 물어보고 끊으세요',['네, 오늘 안에 연락받을 수 있을까요?','감사합니다. 전화를 못 받으면 문자 남겨주세요.']]]}];
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-// 눌렀다는 것만 한 번씩 센다
-const seen={},hit=(k,title,n=0)=>{if(seen[k]&&!n)return;seen[k]=1;const g=window.goatcounter;if(g?.count)g.count({path:'day1-'+k,title,event:true});else if(n<20)setTimeout(()=>hit(k,title,n+1),500)};
 const show=k=>{const d=D[k],c=$('card'),o=el('div',null,'op'),s=el('div',null,'si');[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-selected',n===k));
  o.append(...d.o.map(x=>el('p',x)));s.append(el('h3','상대가 이렇게 나오면'));
  d.s.forEach(([h,tip,L],n)=>{const r=el('div',null,'r'),b=el('button',h),a=el('div',null,'an');b.type='button';a.append(el('small',tip),...L.map(x=>el('p',x)));r.set=v=>{b.setAttribute('aria-expanded',v);a.hidden=!v};r.set(!n);
-  b.onclick=()=>{const v=a.hidden;for(const q of s.querySelectorAll('.r'))q.set(false);r.set(v);const t=b.getBoundingClientRect().top;if(t<10)scrollBy({top:t-20});hit('2-script','Day 1 대본 눌러봄')};r.append(b,a);s.append(r)});
+  b.onclick=()=>{const v=a.hidden;for(const q of s.querySelectorAll('.r'))q.set(false);r.set(v);const t=b.getBoundingClientRect().top;if(t<10)scrollBy({top:t-20})};r.append(b,a);s.append(r)});
  c.setAttribute('aria-label',d.n);c.replaceChildren(o,s)};
-D.forEach((d,k)=>{const b=el('button',d.n);b.type='button';b.setAttribute('role','tab');b.onclick=()=>{show(k);hit('2-script','Day 1 대본 눌러봄')};$('tabs').append(b)});show(0);
-
-for(let i=0;i<10;i++)$('ten').append(el('i',null,[1,3,5,8].includes(i)?'r':''));
-const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){$('ten').classList.add('go');io.disconnect()}},{threshold:.6});io.observe($('ten'));
-const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){hit('1-read','Day 1 대본까지 내려옴');io2.disconnect()}},{rootMargin:'0px 0px -40% 0px'});io2.observe($('card'));
-
-const done=()=>{$('yes').hidden=true;$('ig').hidden=false;$('msg').textContent='고마워요! 나오면 인스타에서 제일 먼저 알려줄게요.'};
-$('yes').onclick=()=>{hit('3-want','Day 1 나오면 쓸래요');try{localStorage.setItem('day1','1')}catch{}done();$('ig').focus({preventScroll:true})};
-$('ig').onclick=()=>hit('4-follow','Day 1 인스타로 이동');
-try{if(localStorage.getItem('day1'))done()}catch{}
+D.forEach((d,k)=>{const b=el('button',d.n);b.type='button';b.setAttribute('role','tab');b.onclick=()=>{show(k)};$('tabs').append(b)});show(0);
 }

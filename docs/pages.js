@@ -1,4 +1,4 @@
-// 목록을 12개씩 나눈다. 번호는 두 페이지 이상일 때만 보인다
+// Splits a list into pages of 12. The numbers only show up when there is more than one page
 const PER = 12
 function paged({ list, box, nav, top, label, draw }) {
   const total = Math.max(1, Math.ceil(list.length / PER))

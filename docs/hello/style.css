@@ -1,0 +1,6 @@
+#top figure{height:88vw}#top figure img{width:112%;max-width:none;left:-6%;top:6%;bottom:auto}
+#top h1 .b{font-size:calc((100vw - 48px)*.225)}
+.lst{padding:14px var(--in) 20px;margin-bottom:var(--g)}#rule.lst{margin-bottom:0}
+#past ol{margin-top:22px}#past li{font:400 clamp(38px,11.200vw,132px)/1.14 Big,"Pretendard Variable",sans-serif;letter-spacing:-.045em;padding:9px 0 12px;border-top:3px solid}
+.aft{border-top:3px solid;padding-top:16px}
+@media (min-width:760px){#top h1 .a,#top h1 .b{font-size:11.600vw}#top figure{height:auto}#top figure img{width:128%;left:-14%;top:auto;bottom:-9%}#past li{font-size:clamp(52px,7.200vw,122px)}}
